@@ -76,8 +76,6 @@ The agent notes:  - danger signals (3) , like is there danger to the left , or t
 
 In these, performance indicators from around 500 training episodes , the best evaluation score isn’t the same every time , it tends to land somewhere like 20–40 food items depending on the run. Roughly after 200–300 cases the agent seems to settle, like it converges into a stable strategy that it keeps using. Also the mean reward shows this steady climb during the training , it just keeps going up, more or less without big surprises .
 
-See `training_curves.png` for detailed visualizations and `report.md` for comprehensive analysis.
+See `training_curves.png` for detailed visualizations 
 
-## License
 
-This project is submitted as part of an academic assessment. All design and implementation is original work by the author.
