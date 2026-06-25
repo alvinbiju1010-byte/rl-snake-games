@@ -1,4 +1,4 @@
-# Reinforcement Learning: DQN Snake Agent 🐍
+# Reinforcement Learning: DQN Snake Agent 
 
 **Author:** Alvin Biju  
 **Student ID:** Gh1029339  
@@ -8,18 +8,12 @@
 
 ## Overview
 
-This project implements a **Deep Q-Network (DQN)** agent that learns to play the classic Snake game from scratch. The agent starts with no knowledge of the game and learns optimal strategies through trial and error using reinforcement learning.
+A **Deep Q-Network (DQN)** agent that sort of learns to play the classic Snake game from the ground up is built in this project. The agent relies on reinforcement learning, basically learning the most decent tactics using trial and error, even though it starts with zero prior knowledge about the game at all.
 
-The Snake environment is custom-built from scratch using Pygame, and the DQN agent is implemented in PyTorch with Experience Replay and a Target Network for stable learning.
-
+The DQN side is done in PyTorch, with Experience Replay, plus a Target Network to keep the updates more stable, so it doesn’t swing too wildly. Meanwhile the Snake setting is written from scratch too, using Pygame, and it’s all wired so the agent can interact with it continuously.
 ## Features
 
-- 🎮 Custom Snake game environment (Gym-style interface)
-- 🧠 Deep Q-Network with 2 hidden layers (256 neurons each)
-- 📦 Experience Replay Memory (capacity: 100,000 transitions)
-- 🎯 Target Network for stable Q-targets
-- 📊 Comprehensive training visualizations (rewards, scores, convergence)
-- 💾 Model checkpointing (saves best and final models)
+A unique snake game environment , with an interface kinda like a gym  Two hidden layers inside a deep Q network, each having 256 neurons. You can store 100,000 transitions in the experience replay memory, and use it later. There’s also a target network so the Q targets stay consistent, not jittery. For training you get plenty visualizations , convergence curves, scores, and rewards over time. The best and final models are saved through model checkpointing, so nothing gets lost.
 
 ## Project Structure
 
@@ -29,7 +23,6 @@ rl-snake-game/
 ├── dqn_agent.py       # DQN agent with neural network & replay memory
 ├── train.py           # Training, evaluation & visualization script
 ├── requirements.txt   # Python dependencies
-├── report.md          # Project report (~2,800 words)
 └── README.md          # This file
 ```
 
@@ -46,23 +39,11 @@ pip install -r requirements.txt
 
 ## Usage
 
-### Train the Agent
-```bash
-python train.py
-```
-Trains for 500 episodes. Saves the best model to `dqn_snake_model.pth` and generates training curves (`training_curves.png`).
+### Setup the Agent: ```bash python train.py``` runs for 500 episodes and,  it basically makes the training curves, like  `training_curves.png` , and it also stores the best weights in `dqn_snake_model.pth` ok.
 
-### Evaluate the Trained Agent
-```bash
-python train.py --eval
-```
-Runs 20 evaluation episodes (no exploration) and reports the average score.
+### Check how it does ```bash python train.py --eval``` gives you the mean score after 20 assessment runs, with no exploration stuff. 
 
-### Watch the Agent Play
-```bash
-python train.py --demo 5
-```
-Renders 5 episodes of the trained agent playing Snake.
+### See it in action ```bash python train.py --demo 5``` shows five episodes where the trained agent plays Snake,  the game gets rendered each time too.
 
 ## Algorithm Details
 
@@ -81,10 +62,7 @@ Renders 5 episodes of the trained agent playing Snake.
 
 ### State Representation (11 features)
 
-The agent observes:
-- **Danger signals** (3): Is there danger straight ahead, to the right, to the left?
-- **Direction** (4 one-hot): Which way is the snake currently heading?
-- **Food location** (4 binary): Is food to the left, right, up, or down from the head?
+The agent notes:  - danger signals (3) , like is there danger to the left , or to the right, or straight up ahead?  Then Direction (4 one-hot) , basically what is the snake present direction, right now. And also Food location (4 binary) , does the food sit up , down , left , or right of the head?
 
 ### Reward Structure
 
@@ -96,11 +74,7 @@ The agent observes:
 
 ## Results
 
-Performance metrics from 500 episodes of training:
-
-- **Best evaluation score:** Varies by run (typically 20-40 food items)
-- **Convergence:** Agent converges to a stable policy after ~200-300 episodes
-- **Average reward:** Shows clear upward trend across training
+In these, performance indicators from around 500 training episodes , the best evaluation score isn’t the same every time , it tends to land somewhere like 20–40 food items depending on the run. Roughly after 200–300 cases the agent seems to settle, like it converges into a stable strategy that it keeps using. Also the mean reward shows this steady climb during the training , it just keeps going up, more or less without big surprises .
 
 See `training_curves.png` for detailed visualizations and `report.md` for comprehensive analysis.
 
