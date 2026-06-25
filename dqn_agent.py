@@ -4,28 +4,26 @@ Deep Q-Network (DQN) Agent for Snake
 Author: Alvin Biju
 Student ID: Gh1029339
 
-Implements a Deep Q-Network agent with:
-- Experience Replay Memory — stores transitions (s, a, r, s', done) and
-  samples mini-batches for training to break temporal correlations
-- Target Network — a separate network updated periodically to stabilize
-  learning by providing fixed Q-targets
-- Epsilon-Greedy Exploration — anneals from exploration to exploitation
-  over the course of training
+Creates an agent for the Deep Q-Network using this idea: Experience Replay Memory 
+stores transitions as (s, a, r, s', done) so temporal correlations kind of get broken up, 
+then it grabs little mini-batches later for training. Also there’s a Target Network, b
+asically a separate network updated on a regular basis, so it can give “fixed” Q-targets and
+keep the learning from getting unstable.
+During training the Epsilon-Greedy Exploration thing slowly shifts from exploration toward exploitation,
+step by step.
 
-Architecture: A simple feed-forward neural network with 2 hidden layers
-(256 neurons each) using ReLU activations. Input: 11-element state vector.
-Output: 3 Q-values (one per action).
+For the architecture, it’s a plain feed-forward neural network with ReLU activations, and two hidden 
+layers with 256 neurons each. The input is an 11-element state vector. Finally, it outputs three Q-values,
+meaning one Q-value is produced per action.
 
-Design Justification:
-- The 2-layer architecture with 256 neurons each provides sufficient capacity
-  for learning the Snake game dynamics without overfitting, as the state space
-  is relatively compact (11 features).
-- Experience Replay with a buffer of 100,000 transitions ensures the agent
-  learns from diverse past experiences rather than only recent ones.
-- The target network is updated every 1000 steps (soft update with tau=0.001
-  for even smoother learning) which prevents the Q-targets from fluctuating
-  too rapidly during training.
-"""
+Design Rationale:
+The state space is kinda not huge ( 11 characteristics ), so the 2 layer design with 256 neurons per layer 
+gives plenty of capacity, to learn the dynamics of the Snake game, without running straight into overfitting.  
+Also, Experience Replay helps a lot, it makes sure the agent trains on a mixture of past situations rather than 
+only the newest ones, since it relies on a buffer with 100,000 transitions, stored and reused.  
+Then the Q target values are kept from swinging around too fast while training, because the target
+network is updated every 1000 steps, with a soft update using tau = 0.001 for a smoother kind of learning, 
+even more stable.
 
 import torch
 import torch.nn as nn
