@@ -4,17 +4,19 @@ Snake Game Environment — Custom Gym-style RL Environment
 Author: Alvin Biju
 Student ID: Gh1029339
 
-This module implements a custom Snake game environment compatible with
-Reinforcement Learning agents. The environment follows the Gym interface
-pattern with reset(), step(), and render() methods.
+This module creates a one of a kind Snake gaming setup that plays nice with Reinforcement Learning agents,
+you know, the sort that learns by trial and error. It has reset(), step(), and render() and yeah they follow the usual Gym interface shape,
+not too strict, just consistent enough.
 
-Design Decisions:
-- The state is represented as an 11-element feature vector capturing danger
-  in four directions, current direction, and food location relative to the head.
-  This compact representation helps the DQN converge faster than raw pixel input.
-- The grid is 20x20 to keep the state space manageable while still challenging.
-- Rewards: +10 for eating food, -10 for dying, and a small living reward to
-  encourage exploration and discourage indefinite loops.
+Design choices that matter:
+There is an 11 element feature vector that basically sketches the state by describing where the food sits relative to the head, 
+plus the current heading, and also the hazard status in four directions. So instead of a messy picture, you get something more digestible.
+
+Compared with raw pixel input, the DQN tends to converge faster because that representation stays compact, and it s easier to learn from.
+
+And to keep the state space challenging but still realistic, the board is set to 20x20, no giant arena.
+The reward scheme is also pretty intentional: there is a small living reward to encourage exploration and prevent those endless wandering loops,
+then +10 when the snake consumes the food, and -10 once it dies, like when things go wrong.
 """
 
 import numpy as np
